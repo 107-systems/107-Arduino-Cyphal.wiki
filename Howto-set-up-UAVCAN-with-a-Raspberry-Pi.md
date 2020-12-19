@@ -1,0 +1,73 @@
+# CAN interface
+
+The Raspberry Pi has no builtin CAN interface. So a device needs to be added. For the first tests a virtual CAN interface might be OK. But this is not sufficient for a connection with real hardware.
+
+UAVCAN uses the Socket CAN interface on linux. CAN devices can be listed by typing `ifconfig`.
+
+## Virtual CAN port
+
+The virtual CAN port is already compiled into the default raspbian kernel. It only needs to be enabled.
+
+`sudo modprobe vcan`
+
+`sudo ip link add dev vcan0 type vcan`
+
+`sudo ip link set up vcan0`
+
+## Microchip MCP2515
+
+The MCP2515 is a CAN controller which connects to the SPI port. Several HATs and breakout boards are available.
+
+## Microchip MCP2517FD or MCP2518FD
+
+The MCP2518FD is a CAN FD controller with higher data rata. The MCP2517FD is its prdecessor and supports also CAN FD but is not recommended for new designs. Both connect via SPI.
+
+## Testing the interface
+
+The CAN interface can be tested with the can-utils. Install the with:
+
+`sudo apt-get install can-utils`
+
+all messages on the CAN bus can be displayed using
+
+`candump -decaxta vcan0`
+or
+`candump -decaxta can0`
+
+# Install pyuavcan
+
+install libatlas
+
+`sudo apt-get install libatlas-base-dev`
+
+python3 is already installed, link to python 3 
+
+update pip
+
+`pip3 install —upgrade pip`
+
+get uavcan
+
+`git clone https://github.com/UAVCAN/pyuavcan`
+
+`cd pyuavcan`
+
+`python3 -m pip install .`
+
+update path in `.profile`
+
+`$PATH="$PATH:/home/pi/.local/bin"`
+
+generate dsdl
+
+`cd ~`
+
+`pyuavcan dsdl-gen-pkg https://github.com/UAVCAN/public_regulated_data_types/archive/master.zip`
+
+send test string
+
+`pyuavcan publish uavcan.diagnostic.Record.1.0 '{"text": "Hello world!"}' --tr='CAN(can.media.socketcan.SocketCANMedia("vcan0",8),59)'`
+
+The text string should be visable in a second window running candump.
+
+Now the installation of pyuavcan is finished.
