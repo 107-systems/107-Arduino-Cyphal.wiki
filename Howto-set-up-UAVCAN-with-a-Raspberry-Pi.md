@@ -46,6 +46,8 @@ all messages on the CAN bus can be displayed using
 or
 `candump -decaxta can0`
 
+Attention: The physical CAN bus only works correctly if there are at least two active devices connected to the bus. Otherwise Socket-CAN might report: `[Errno 105] No buffer space available`.
+
 # Install pyuavcan
 
 install libatlas
