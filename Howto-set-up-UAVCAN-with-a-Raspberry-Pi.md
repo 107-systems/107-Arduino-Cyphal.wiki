@@ -95,6 +95,17 @@ Use an Arduino with CAN interface, for example an Arduino MKR Zero with an MKR C
 
 Load a uavcan sketch onto the Arduino, for example the UAVCAN-Heartbeat-Publish example.
 
+Attention: when running the arduino sketch unattended, comment the initialisation of the serial port. Otherwise the sketch will wait forever at startup and no CAN messages will be sent.
+
+change line 57 from
+
+`  while(!Serial) { }`
+
+to
+
+`//  while(!Serial) { }`
+
+
 # debug on raspberry pi
 
 ## candump
@@ -103,10 +114,16 @@ The messages can be received by the Raspberry Pi and displayed using candump. Ty
 
 `candump -decaxta can0`
 
-The output should be like:
+The output (only heartbeat) should be like:
 
 ```
-output
+ (1608453476.091589)  can0  RX - -  50D   [8]  67 00 00 00 00 00 00 E9   'g.......'
+ (1608453477.092754)  can0  RX - -  50D   [8]  68 00 00 00 00 00 00 EA   'h.......'
+ (1608453478.093682)  can0  RX - -  50D   [8]  69 00 00 00 00 00 00 EB   'i.......'
+ (1608453479.094529)  can0  RX - -  50D   [8]  6A 00 00 00 00 00 00 EC   'j.......'
+ (1608453480.095594)  can0  RX - -  50D   [8]  6B 00 00 00 00 00 00 ED   'k.......'
+ (1608453481.096617)  can0  RX - -  50D   [8]  6C 00 00 00 00 00 00 EE   'l.......'
+ (1608453482.097752)  can0  RX - -  50D   [8]  6D 00 00 00 00 00 00 EF   'm.......'
 ```
 
 ## pyuavcan
