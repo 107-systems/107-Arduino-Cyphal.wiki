@@ -4,6 +4,8 @@ The Raspberry Pi has no builtin CAN interface. So a device needs to be added. Fo
 
 UAVCAN uses the Socket CAN interface on linux. CAN devices can be listed by typing `ifconfig`.
 
+Bitrate depends on your hardware. Typical value is 250k.
+
 ## Virtual CAN port
 
 The virtual CAN port is already compiled into the default raspbian kernel. It only needs to be enabled.
@@ -17,6 +19,16 @@ sudo ip link set up vcan0
 ## Microchip MCP2515
 
 The MCP2515 is a CAN controller which connects to the SPI port. Several HATs and breakout boards are available.
+
+edit `/boot/config.txt`and add line:
+
+`dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=25`
+
+values of oscillator and interrupt depend on your hardware.
+
+after each boot enable can interface with:
+
+`sudo ip link set can0 up type can bitrate 250000`
 
 ## Microchip MCP2517FD or MCP2518FD
 
