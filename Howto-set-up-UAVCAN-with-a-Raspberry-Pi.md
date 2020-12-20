@@ -60,7 +60,7 @@ update pip
 
 `pip3 install —upgrade pip`
 
-get uavcan
+get the latest version of pyuavcan directly from its github repository and install it.
 
 ```
 git clone https://github.com/UAVCAN/pyuavcan
@@ -68,7 +68,9 @@ cd pyuavcan
 python3 -m pip install .
 ```
 
-update path in `.profile`
+This should install the pyuavcan including pyuavcan-cli in `/home/pi/.local/bin`.
+
+To access pyuavcan easily the path should be added to PATH. On raspbian this is done by default. Otherwise update $PATH in `.profile` and add the line:
 
 `$PATH="$PATH:/home/pi/.local/bin"`
 
