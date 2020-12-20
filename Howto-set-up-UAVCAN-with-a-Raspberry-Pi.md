@@ -85,6 +85,8 @@ send test string
 
 `pyuavcan publish uavcan.diagnostic.Record.1.0 '{"text": "Hello world!"}' --tr='CAN(can.media.socketcan.SocketCANMedia("vcan0",8),59)'`
 
+59 is the node number and can be changed to any desired value.
+
 The text string should be visable in a second window running candump.
 
 Now the installation of pyuavcan is finished.
@@ -117,25 +119,54 @@ The messages can be received by the Raspberry Pi and displayed using candump. Ty
 The output (only heartbeat) should be like:
 
 ```
- (1608453476.091589)  can0  RX - -  50D   [8]  67 00 00 00 00 00 00 E9   'g.......'
- (1608453477.092754)  can0  RX - -  50D   [8]  68 00 00 00 00 00 00 EA   'h.......'
- (1608453478.093682)  can0  RX - -  50D   [8]  69 00 00 00 00 00 00 EB   'i.......'
- (1608453479.094529)  can0  RX - -  50D   [8]  6A 00 00 00 00 00 00 EC   'j.......'
- (1608453480.095594)  can0  RX - -  50D   [8]  6B 00 00 00 00 00 00 ED   'k.......'
- (1608453481.096617)  can0  RX - -  50D   [8]  6C 00 00 00 00 00 00 EE   'l.......'
- (1608453482.097752)  can0  RX - -  50D   [8]  6D 00 00 00 00 00 00 EF   'm.......'
+ (1608484588.783110)  can0  RX - -  107D550D   [8]  F0 0F 00 00 00 00 00 EE   '........'
+ (1608484589.786750)  can0  RX - -  107D550D   [8]  F1 0F 00 00 00 00 00 EF   '........'
+ (1608484590.790368)  can0  RX - -  107D550D   [8]  F2 0F 00 00 00 00 00 F0   '........'
+ (1608484591.794008)  can0  RX - -  107D550D   [8]  F3 0F 00 00 00 00 00 F1   '........'
+ (1608484592.797639)  can0  RX - -  107D550D   [8]  F4 0F 00 00 00 00 00 F2   '........'
+ (1608484593.801287)  can0  RX - -  107D550D   [8]  F5 0F 00 00 00 00 00 F3   '........'
 ```
 
 ## pyuavcan
 
 The messages can also be displayed by pyuavcan. At the moment only defined messages like the `Heartbeat`can be received:
 
-`pyuavcan sub uavcan.node.Heartbeat.1.0 --tr='CAN(can.media.socketcan.SocketCANMedia("can0",8),59)'`
+`pyuavcan sub uavcan.node.Heartbeat.1.0 -M --tr='CAN(can.media.socketcan.SocketCANMedia("can0",8),59)'`
 
 output:
 
 ```
-output
+---
+7509:
+  _metadata_:
+    timestamp:
+      system: 1608484435.212532
+      monotonic: 7463.789214
+    priority: nominal
+    transfer_id: 16
+    source_node_id: 13
+  uptime: 3926
+  health:
+    value: 0
+  mode:
+    value: 0
+  vendor_specific_status_code: 0
+
+---
+7509:
+  _metadata_:
+    timestamp:
+      system: 1608484436.216082
+      monotonic: 7464.792549
+    priority: nominal
+    transfer_id: 17
+    source_node_id: 13
+  uptime: 3927
+  health:
+    value: 0
+  mode:
+    value: 0
+  vendor_specific_status_code: 0
 ```
 
  
