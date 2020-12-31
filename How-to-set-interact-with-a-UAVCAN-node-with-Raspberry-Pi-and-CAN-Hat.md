@@ -1,5 +1,4 @@
-# CAN interface
-
+# CAN Interface
 The Raspberry Pi has no builtin CAN interface. So a device needs to be added. For the first tests a virtual CAN interface might be OK. But this is not sufficient for a connection with real hardware.
 
 UAVCAN uses the Socket CAN interface on linux. CAN devices can be listed by typing `ifconfig`.
@@ -7,10 +6,8 @@ UAVCAN uses the Socket CAN interface on linux. CAN devices can be listed by typi
 Bitrate depends on your hardware. Typical value is 250k.
 
 ## Virtual CAN port
-
 The virtual CAN port is already compiled into the default raspbian kernel. It only needs to be enabled.
-
-```
+```bash
 sudo modprobe vcan
 sudo ip link add dev vcan0 type vcan
 sudo ip link set up vcan0
@@ -48,21 +45,16 @@ or
 
 Attention: The physical CAN bus only works correctly if there are at least two active devices connected to the bus. Otherwise Socket-CAN might report: `[Errno 105] No buffer space available`.
 
-# Install pyuavcan
+# Install `pyuavcan`
 
-install libatlas
-
+* Install libatlas
 `sudo apt-get install libatlas-base-dev`
-
-python3 is already installed, link to python 3 
-
-update pip
-
+* python3 is already installed, link to python 3 
+* update pip
 `pip3 install —upgrade pip`
-
 get the latest version of pyuavcan directly from its github repository and install it.
 
-```
+```bash
 git clone https://github.com/UAVCAN/pyuavcan
 cd pyuavcan
 python3 -m pip install .
@@ -74,14 +66,14 @@ To access pyuavcan easily the path should be added to PATH. On raspbian this is 
 
 `$PATH="$PATH:/home/pi/.local/bin"`
 
-generate dsdl
+Generate DSDL:
 
 ```
 cd ~
 pyuavcan dsdl-gen-pkg https://github.com/UAVCAN/public_regulated_data_types/archive/master.zip
 ```
 
-send test string
+Send test string:
 
 `pyuavcan publish uavcan.diagnostic.Record.1.0 '{"text": "Hello world!"}' --tr='CAN(can.media.socketcan.SocketCANMedia("vcan0",8),59)'`
 
@@ -91,27 +83,20 @@ The text string should be visable in a second window running candump.
 
 Now the installation of pyuavcan is finished.
 
-# connect to arduino
+# Connect to Arduino Board
 
 Use an Arduino with CAN interface, for example an Arduino MKR Zero with an MKR CAN Shield. Connect the CAN interface of the Raspberry Pi to the one of the Arduino. Connect CANH to CANH and CANL to CANL and GND to GND. Connection of VCC is not necessary and not recommended. Take care of the termination resistor. In the CAN spec it is defined that on both ends of a CAN line a 120 ohm termination should be installed. When you use only a short line with only a few devices connected the correct value of this resistor is not that important. But at least on resistor should be placed on the line.
 
 Load a uavcan sketch onto the Arduino, for example the UAVCAN-Heartbeat-Publish example.
 
-Attention: when running the arduino sketch unattended, comment the initialisation of the serial port. Otherwise the sketch will wait forever at startup and no CAN messages will be sent.
+**Attention**: When running the arduino sketch unattended, comment the initialisation of the serial port. Otherwise the sketch will wait forever at startup and no CAN messages will be sent. Change the following line:
+```diff
+-  while(!Serial) { }
++//  while(!Serial) { }
+```
 
-change line 57 from
-
-`  while(!Serial) { }`
-
-to
-
-`//  while(!Serial) { }`
-
-
-# debug on raspberry pi
-
-## candump
-
+# How do debug
+## `candump`
 The messages can be received by the Raspberry Pi and displayed using candump. Type:
 
 `candump -decaxta can0`
@@ -127,15 +112,14 @@ The output (only heartbeat) should be like:
  (1608484593.801287)  can0  RX - -  107D550D   [8]  F5 0F 00 00 00 00 00 F3   '........'
 ```
 
-## pyuavcan
-
+## `pyuavcan`
 The messages can also be displayed by pyuavcan. At the moment only defined messages like the `Heartbeat`can be received:
 
 `pyuavcan sub uavcan.node.Heartbeat.1.0 -M --tr='CAN(can.media.socketcan.SocketCANMedia("can0",8),59)'`
 
 output:
 
-```
+```bash
 ---
 7509:
   _metadata_:
