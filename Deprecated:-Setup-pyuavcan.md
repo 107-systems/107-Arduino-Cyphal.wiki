@@ -1,5 +1,7 @@
 This is kept for legacy reasons and to understand what was done in the past ...
 
+After the installation of yakut the command pyuavcan is no longer available.
+
 # Install `pyuavcan`
 
 * Install libatlas
@@ -37,3 +39,46 @@ Send test string:
 The text string should be visable in a second window running candump.
 
 Now the installation of pyuavcan is finished.
+
+# commands
+
+## publish disgnostic record
+
+pyuavcan
+
+`pyuavcan publish uavcan.diagnostic.Record.1.0 '{"text": "Hello world!"}' --tr='CAN(can.media.socketcan.SocketCANMedia("vcan0",8),59)'`
+
+yakut
+
+`yakut --transport='CAN(can.media.socketcan.SocketCANMedia("vcan0",8),59)' publish uavcan.diagnostic.Record.1.0 '{"text": "Hello world!"}'`
+
+## subscribe heartbeat
+
+pyuavcan
+
+`pyuavcan sub uavcan.node.Heartbeat.1.0 -M --tr='CAN(can.media.socketcan.SocketCANMedia("can0",8),59)'`
+
+yakut
+
+`yakut --transport='CAN(can.media.socketcan.SocketCANMedia("can0",8),59)' sub uavcan.node.Heartbeat.1.0`
+
+## publish to Subject-ID
+
+pyuavcan
+
+`pyuavcan pub 1620.uavcan.primitive.scalar.Bit.1.0 'value: true' --tr='CAN(can.media.socketcan.SocketCANMedia("can0",8),59)'`
+
+yakut
+
+`yakut -i 'CAN(can.media.socketcan.SocketCANMedia("can0",8),59)' pub 1620.uavcan.primitive.scalar.Bit.1.0 'value: true'`
+
+## subscribe to Subject-ID
+
+pyuavcan
+
+`pyuavcan sub 1624.uavcan.primitive.scalar.Bit.1.0  -M --tr='CAN(can.media.socketcan.SocketCANMedia("can0",8),59)'`
+
+yakut
+
+`yakut -i 'CAN(can.media.socketcan.SocketCANMedia("can0",8),59)' sub 1624.uavcan.primitive.scalar.Bit.1.0`
+
