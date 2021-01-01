@@ -45,43 +45,47 @@ or
 
 Attention: The physical CAN bus only works correctly if there are at least two active devices connected to the bus. Otherwise Socket-CAN might report: `[Errno 105] No buffer space available`.
 
-# Install `pyuavcan`
+# Install `yakut`
 
 * Install libatlas
 `sudo apt-get install libatlas-base-dev`
 * python3 is already installed, link to python 3 
-* update pip
-`pip3 install —upgrade pip`
-get the latest version of pyuavcan directly from its github repository and install it.
+* check pip3 version with
+`pip3 --version`
+pip should be 20.3.3 or newer.
+* update pip if necessary
+`pip3 install --upgrade pip`
 
-```bash
-git clone https://github.com/UAVCAN/pyuavcan
-cd pyuavcan
-python3 -m pip install .
-```
+* install yukat with
+`pip3 install yakut`
 
-This should install the pyuavcan including pyuavcan-cli in `/home/pi/.local/bin`.
+This should install yukat in `/home/pi/.local/bin`.
 
 To access pyuavcan easily the path should be added to PATH. On raspbian this is done by default. Otherwise update $PATH in `.profile` and add the line:
 
 `$PATH="$PATH:/home/pi/.local/bin"`
 
-Generate DSDL:
+Check if yakut installation was successful by typing
+`yakut --version`
+This should print the version of yakut.
+
+Generate DSDL with the standard namespaces:
 
 ```
 cd ~
-pyuavcan dsdl-gen-pkg https://github.com/UAVCAN/public_regulated_data_types/archive/master.zip
+yakut compile https://github.com/UAVCAN/public_regulated_data_types/archive/master.zip
 ```
+This may take a few minutes.
 
 Send test string:
 
-`pyuavcan publish uavcan.diagnostic.Record.1.0 '{"text": "Hello world!"}' --tr='CAN(can.media.socketcan.SocketCANMedia("vcan0",8),59)'`
+`yakut --transport='CAN(can.media.socketcan.SocketCANMedia("vcan0",8),59)' publish uavcan.diagnostic.Record.1.0 '{"text": "Hello world!"}'`
 
-59 is the node number and can be changed to any desired value.
+59 is the Node-ID and can be changed to any desired value. Node-IDs need to be unique on the system.
 
 The text string should be visable in a second window running candump.
 
-Now the installation of pyuavcan is finished.
+Now the installation of yakut is finished.
 
 # Connect to Arduino Board
 
@@ -112,10 +116,10 @@ The output (only heartbeat) should be like:
  (1608484593.801287)  can0  RX - -  107D550D   [8]  F5 0F 00 00 00 00 00 F3   '........'
 ```
 
-## `pyuavcan`
+## `yakut`
 The messages can also be displayed by pyuavcan. At the moment only defined messages like the `Heartbeat`can be received:
 
-`pyuavcan sub uavcan.node.Heartbeat.1.0 -M --tr='CAN(can.media.socketcan.SocketCANMedia("can0",8),59)'`
+`yakut --transport='CAN(can.media.socketcan.SocketCANMedia("can0",8),59)' sub uavcan.node.Heartbeat.1.0`
 
 output:
 
