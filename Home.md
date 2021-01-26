@@ -14,6 +14,15 @@ nnvg --target-language c \
      --enable-serialization-asserts \
      --outdir include \
      uavcan
+
+nnvg --target-language c \
+     --pp-max-emptylines=1  \
+     --pp-trim-trailing-whitespace \
+     --target-endianness=any \
+     --enable-serialization-asserts \
+     --lookup uavcan \
+     --outdir reg-header \
+     reg
 ```
 
 ### Create a Virtual CAN bus interface
