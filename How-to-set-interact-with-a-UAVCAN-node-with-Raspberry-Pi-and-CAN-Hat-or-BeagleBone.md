@@ -13,7 +13,7 @@ sudo ip link add dev vcan0 type vcan
 sudo ip link set up vcan0
 ```
 
-## Microchip MCP2515
+## Raspberry Pi with Microchip MCP2515
 
 The MCP2515 is a CAN controller which connects to the SPI port. Several HATs and breakout boards are available.
 
@@ -27,9 +27,9 @@ after each boot enable can interface with:
 
 `sudo ip link set can0 up type can bitrate 250000`
 
-## Microchip MCP2517FD or MCP2518FD
+## Raspberry Pi with Microchip MCP2517FD or MCP2518FD
 
-The MCP2518FD is a CAN FD controller with higher data rata. The MCP2517FD is its prdecessor and supports also CAN FD but is not recommended for new designs. Both connect via SPI.
+The MCP2518FD is a CAN FD controller with higher data rata. The MCP2517FD is its predecessor and supports also CAN FD but is not recommended for new designs. Both connect via SPI.
 
 edit `/boot/config.txt` and add line:
 
@@ -40,6 +40,26 @@ keep care that you choose the right interrupt and SPI CE line and populate the c
 enable CAN after boot up with
 
 `sudo ip link set can0 up type can bitrate 250000`
+
+## BeagleBone
+
+Unlike the Raspberry Pi the BeagleBone has two builtin CAN controller. You only have to connect a CAN transceiver like TI SN65HVD232. The latest distributions (Debian Buster 10.x) have the CAN controller already enabled in the kernel. You only have to switch the IO pins to CAN mode.
+
+Usually CAN1 is selected because CAN0 interferes with I2C2 which is used to identify capes. CAN1 is routed to pins P9.24 (RX) and P9.26 (TX). Connect the CAN transceiver to these pins. The pins have to be enabled with:
+
+`sudo config-pin p9.24 can`
+and
+`sudo config-pin p9.26 can`
+
+This blog post shows how to automate this: https://www.bacpeters.com/2020/01/25/configuring-the-beaglebone-black-gpio-pins-permanently/
+
+Then the CAN interface has to be enable like on the Raspberry Pi after each boot up:
+
+`sudo ip link set can1 up type can bitrate 250000`
+
+Attention: On the BeagleBone can1 is used. So replace can0 with can1 in all following examples.
+
+Also the BeagleBone has less computing power than the Raspberry Pi. Therefore every action will take way longer than on the Raspberry Pi.
 
 ## Testing the interface
 
