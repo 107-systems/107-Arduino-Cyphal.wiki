@@ -31,6 +31,16 @@ after each boot enable can interface with:
 
 The MCP2518FD is a CAN FD controller with higher data rata. The MCP2517FD is its prdecessor and supports also CAN FD but is not recommended for new designs. Both connect via SPI.
 
+edit `/boot/config.txt` and add line:
+
+`dtoverlay=mcp251xfd,spi0-0,interrupt=25`
+
+keep care that you choose the right interrupt and SPI CE line and populate the corresponding resistor.
+
+enable CAN after boot up with
+
+`sudo ip link set can0 up type can bitrate 250000`
+
 ## Testing the interface
 
 The CAN interface can be tested with the can-utils. Install the with:
